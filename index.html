@@ -1,0 +1,16 @@
+---
+layout: default
+title: Current thoughts
+---
+<h1>Current thoughts</h1>
+{% for post in site.posts %}
+  <article class="entry">
+    <header class="entry-header">
+      <time datetime="{{ post.date | date_to_xmlschema }}"><a href="{{ post.url | relative_url }}">{{ post.date | date: '%-d %B %Y' }}</a></time>
+      {% if post.title and post.title != '' %}<h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>{% endif %}
+    </header>
+    <div class="entry-content">{{ post.content }}</div>
+  </article>
+{% else %}
+  <p>No entries yet.</p>
+{% endfor %}
